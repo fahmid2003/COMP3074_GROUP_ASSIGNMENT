@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashScreenActivity">
+
+    <!-- Splash Screen -->
+    <activity
+        android:id="@+id/splashScreenActivity"
+        android:name="com.example.labex1.labex01.myapplication.SplashScreenActivity"
+        tools:layout="@layout/activity_splash_screen">
+        <action
+            android:id="@+id/action_splash_to_main"
+            app:destination="@id/mainActivity" />
+    </activity>
+
+    <!-- Main Menu -->
+    <activity
+        android:id="@+id/mainActivity"
+        android:name="com.example.labex1.labex01.myapplication.MainActivity"
+        tools:layout="@layout/activity_main">
+        <action
+            android:id="@+id/action_main_to_home"
+            app:destination="@id/homeRestaurantsActivity" />
+        <action
+            android:id="@+id/action_main_to_addPairing"
+            app:destination="@id/addPairingActivity" />
+    </activity>
+
+    <!-- Home Restaurants -->
+    <activity
+        android:id="@+id/homeRestaurantsActivity"
+        android:name="com.example.labex1.labex01.myapplication.HomeActivity"
+        tools:layout="@layout/activity_home_restaurents">
+        <action
+            android:id="@+id/action_home_to_addRestaurant"
+            app:destination="@id/addRestaurantActivity" />
+        <action
+            android:id="@+id/action_home_to_details"
+            app:destination="@id/restaurantDetailsActivity" />
+    </activity>
+
+    <!-- Add Restaurant -->
+    <activity
+        android:id="@+id/addRestaurantActivity"
+        android:name="com.example.labex1.labex01.myapplication.AddRestaurantActivity"
+        tools:layout="@layout/activity_add_restaurent">
+        <action
+            android:id="@+id/action_addRestaurant_to_details"
+            app:destination="@id/restaurantDetailsActivity" />
+    </activity>
+
+    <!-- Restaurant Details -->
+    <activity
+        android:id="@+id/restaurantDetailsActivity"
+        android:name="com.example.labex1.labex01.myapplication.RestaurantDetailsActivity"
+        tools:layout="@layout/activity_restaurant_details">
+        <action
+            android:id="@+id/action_details_to_map"
+            app:destination="@id/mapActivity" />
+    </activity>
+
+    <!-- Map Activity -->
+    <activity
+        android:id="@+id/mapActivity"
+        android:name="com.example.labex1.labex01.myapplication.MapActivity"
+        tools:layout="@layout/activity_map">
+        <action
+            android:id="@+id/action_map_to_addPairing"
+            app:destination="@id/addPairingActivity" />
+    </activity>
+
+    <!-- Add Pairing -->
+    <activity
+        android:id="@+id/addPairingActivity"
+        android:name="com.example.labex1.labex01.myapplication.AddPairingActivity"
+        tools:layout="@layout/activity_add_pairing" />
+</navigation>

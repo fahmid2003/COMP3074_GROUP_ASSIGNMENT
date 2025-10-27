@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Map Area (replace with SupportMapFragment in real app) -->
+    <FrameLayout
+        android:id="@+id/map_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/map_placeholder"
+            android:contentDescription="Map Placeholder"
+            android:scaleType="centerCrop"/>
+
+        <!-- Optional Floating Button for Directions -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabDirections"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            app:srcCompat="@drawable/ic_directions"
+            android:contentDescription="Get Directions"/>
+    </FrameLayout>
+
+    <!-- Bottom Sheet with Restaurant Info -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/bottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:layout_behavior="@string/bottom_sheet_behavior"
+        app:behavior_peekHeight="120dp"
+        android:background="@android:color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Handle/Indicator -->
+            <View
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:background="#CCCCCC"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Basic Restaurant Info -->
+            <TextView
+                android:id="@+id/tvRestaurantNameMap"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="The Golden Spoon"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tvAddressMap"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="123 Fancy Food Blvd"
+                android:textColor="@android:color/darker_gray"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Action Buttons -->
+            <Button
+                android:id="@+id/btnCall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Call Restaurant"
+                android:drawableStart="@drawable/ic_phone"
+                android:gravity="center_vertical"
+                style="@style/Widget.AppCompat.Button.Borderless.Colored"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnWebsite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Visit Website"
+                android:drawableStart="@drawable/ic_web"
+                android:gravity="center_vertical"
+                style="@style/Widget.AppCompat.Button.Borderless.Colored"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
